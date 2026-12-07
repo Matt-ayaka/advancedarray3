@@ -13,43 +13,45 @@ namespace advancedarray3
                 {20,18, 16, 22}
             };
 
-            int [] rowTotals = new int[sales.GetLength(0)];
+            int rowCount = sales.GetLength(0);
+            int columnCount = sales.GetLength(1);
+            int highestTotal = int.MinValue;
+            int grandTotal = 0;
+            int[] winningBranches = new int[rowCount];
+            int winningBranchCount = 0;
 
-            for (int row = 0; row < sales.GetLenght(0); row++)
+            for (int row = 0; row < rowCount; row++)
             {
                 int sum = 0;
 
-                for (int col = 0; col < sales.GetLength(1); col++)
+                for (int col = 0; col < columnCount; col++)
                 {
                     sum += sales[row, col];
                 }
 
-                rowTotals[row] = sum;
-            }
+                grandTotal += sum;
 
-            int highestTotal = rowTotals[0];
-            int grandTotal = 0;
-
-            for (int i = 0; i < rowTotals.Length; i++)
-            {
-                grandTotal += rowTotals[i];
-
-                if  (rowTotals[i] > highestTotal)
+                if (sum > highestTotal)
                 {
-                    highestTotal = rowTotals[i];
+                    highestTotal = sum;
+                    winningBranchCount = 1;
+                    winningBranches[0] = row + 1;
+                }
+                else if (sum == highestTotal)
+                {
+                    winningBranches[winningBranchCount] = row + 1;
+                    winningBranchCount++;
                 }
             }
 
             Console.WriteLine($"Highest total sales: {highestTotal}");
-            Console.Write($"Winning Branch(es): {grandTotal}");
-
-            for (int i = 0; i < rowTotals.Length; i++)
+            Console.Write("Winning Branch(es):");
+            for (int i = 0; i < winningBranchCount; i++)
             {
-                if (rowTotals[i] == highestTotal)
-                {
-                    Console.Write($" {i + 1}");
-                }
+                Console.Write($" {winningBranches[i]}");
             }
+            Console.WriteLine();
+            Console.WriteLine($"Grand total sales: {grandTotal}");
         }
     }
 }
